@@ -1,0 +1,681 @@
+/* ==============================
+   VARIABLES GLOBALES
+   ============================== */
+:root {
+  --font-family: "Segoe UI", Arial, sans-serif;
+  --primary-color: #004080;
+  --secondary-color: #c00000;
+  --text-color: #333;
+  --background-color: #f4f4f4;
+  --page-bg: #ffffff;
+  --sidebar-bg: #0d3b66;
+  --sidebar-text: #ffffff;
+  --sidebar-hover: #1a5276;
+  --max-width-page: 900px;
+  --margin-page: 2rem;
+  --box-shadow: 0 0 12px rgba(0,0,0,0.15);
+}
+
+/* ==============================
+   ESTILO GLOBAL
+   ============================== */
+body {
+  font-family: var(--font-family);
+  background: var(--background-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* ==============================
+   CONTENEDOR PRINCIPAL - LAYOUT 3 COLUMNAS
+   ============================== */
+.app-container {
+  display: flex;
+  height: 100vh;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* ==============================
+   PANEL IZQUIERDO - MENÚ
+   ============================== */
+.sidebar-left {
+  width: 250px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  text-align: center;
+}
+
+.menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-section h4 {
+  margin: 20px 0 10px 0;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.btn-menu {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 15px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+  font-family: inherit;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-menu:hover {
+  background: var(--sidebar-hover);
+}
+
+.btn-menu.btn-danger {
+  background: rgba(220, 53, 69, 0.2);
+}
+
+.btn-menu.btn-danger:hover {
+  background: rgba(220, 53, 69, 0.4);
+}
+
+/* ==============================
+   ÁREA CENTRAL - EDITOR
+   ============================== */
+.editor-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--page-bg);
+  padding: 20px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.editor-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eee;
+}
+
+.editor-header h1 {
+  color: var(--primary-color);
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.info-block {
+  background: #f9f9f9;
+  border-left: 5px solid var(--primary-color);
+  padding: 1rem;
+  margin: 1.2rem 0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.slide {
+  width: 90%;
+  min-height: 400px;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  position: relative;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ==============================
+   PANEL DERECHO - COLORES
+   ============================== */
+.sidebar-right {
+  width: 250px;
+  background: #fafafa;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  border-left: 1px solid #ddd;
+}
+
+.sidebar-right .sidebar-header {
+  color: #0d3b66;
+  border-bottom: 2px solid #0d3b66;
+}
+
+.color-section {
+  margin-bottom: 25px;
+}
+
+.color-section h4 {
+  margin: 15px 0 10px 0;
+  font-size: 1rem;
+  color: #0d3b66;
+  border-bottom: 1px dashed #ddd;
+  padding-bottom: 5px;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.color-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, border 0.2s ease;
+}
+
+.color-circle:hover {
+  transform: scale(1.1);
+  border: 2px solid #333;
+}
+
+.highlight-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.btn-highlight {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+
+.btn-highlight:hover {
+  transform: scale(1.05);
+}
+
+/* ==============================
+   BOTONES GENERALES
+   ============================== */
+.btn-sim {
+  background: linear-gradient(135deg, #0059b3, #003366);
+  color: white;
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  cursor: pointer;
+  text-align: center;
+  display: inline-block;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: background 0.3s ease, transform 0.2s ease;
+  margin: 5px;
+}
+
+.btn-sim:hover {
+  background: #003366;
+  transform: scale(1.02);
+}
+
+.btn-sim:focus {
+  outline: 2px solid #80bfff;
+  outline-offset: 2px;
+}
+
+.btn-sim-rojo {
+  background: linear-gradient(135deg, #e60000, #900000) !important;
+}
+
+.btn-sim-rojo:hover {
+  background: #900000 !important;
+}
+
+/* ==============================
+   ELEMENTOS DE TEXTO
+   ============================== */
+p, div {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+/* ==============================
+   FÓRMULAS MATEMÁTICAS
+   ============================== */
+.MathJax, mjx-container {
+  max-width: 100% !important;
+  overflow-x: auto;
+}
+
+.math-container {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+/* Elemento seleccionado */
+.selected-element {
+  outline: 2px dashed red;
+  outline-offset: 4px;
+}
+
+/* ==============================
+   MODAL PERSONALIZADO
+   ============================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 90%;
+  width: 400px;
+  text-align: left;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+.modal-content p {
+  margin: 10px 0;
+  color: var(--text-color);
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+.modal-buttons {
+  text-align: right;
+  margin-top: 15px;
+}
+
+.modal-buttons button {
+  margin-left: 8px;
+}
+
+/* Indicador de sección colapsable */
+.collapse-indicator {
+  font-size: 0.8em;
+  margin-left: 8px;
+  color: #888;
+}
+
+/* ==============================
+   RESPONSIVIDAD
+   ============================== */
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .sidebar-left, .sidebar-right {
+    width: 100%;
+    height: auto;
+  }
+  .editor-main {
+    order: 2;
+  }
+  .sidebar-left {
+    order: 1;
+  }
+  .sidebar-right {
+    order: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar-left, .sidebar-right {
+    padding: 15px;
+  }
+  .btn-menu {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+
+/* ==============================
+   SELECTOR DE COLORES - ORIGINAL
+   ============================== */
+.color-selector {
+  margin: 15px 0;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.color-options {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.color-option {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+}
+
+.color-option.selected {
+  border: 2px solid #333;
+  transform: scale(1.1);
+}
+
+/* Colores predefinidos para materias */
+.color-matematicas { background-color: #004080; }
+.color-ciencias { background-color: #007c00; }
+.color-historia { background-color: #8B4513; }
+.color-literatura { background-color: #800080; }
+.color-arte { background-color: #FF8C00; }
+.color-geografia { background-color: #008080; }
+.color-negro { background-color: #000000; }
+
+/* Estilos para la agrupación de fórmulas */
+.formula-group {
+  position: relative;
+  padding: 15px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f9f9f9;
+  margin: 10px 0;
+}
+
+.formula-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.btn-nav {
+  background: #e0e0e0;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.btn-nav:hover {
+  background: #d0d0d0;
+}
+
+.formula-counter {
+  font-weight: bold;
+  min-width: 80px;
+  text-align: center;
+}
+
+.plotly-container {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  overflow: hidden;
+}
+
+/* ==============================
+MODO PRESENTACIÓN
+============================== */
+.presentation-mode {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#slides-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.presentation-slide {
+  width: 90%;
+  max-width: 1200px;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: none;
+  animation: slideIn 0.5s ease-out;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.presentation-slide h1 {
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-align: center;
+  border-left: none;
+  padding-left: 0;
+}
+
+.presentation-slide h2 {
+  color: var(--primary-color);
+  font-size: 1.8rem;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-bottom: 3px solid #ddd;
+}
+
+.presentation-slide p {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.presentation-slide img {
+  max-width: 80%;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.presentation-slide .math-container {
+  font-size: 1.5rem;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+/* Controles de presentación */
+.presentation-controls {
+  position: fixed;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  z-index: 1001;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 15px 30px;
+  border-radius: 50px;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.btn-nav-presentation {
+  background: linear-gradient(135deg, #0059b3, #003366);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  min-width: 120px;
+}
+
+.btn-nav-presentation:hover {
+  background: linear-gradient(135deg, #003366, #002244);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-nav-presentation:active {
+  transform: translateY(0);
+}
+
+.btn-nav-presentation.btn-exit {
+  background: linear-gradient(135deg, #e60000, #900000);
+}
+
+.btn-nav-presentation.btn-exit:hover {
+  background: linear-gradient(135deg, #900000, #700000);
+}
+
+.slide-counter {
+  background: #0d3b66;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  min-width: 100px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Animación de entrada */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Estilos para pantalla completa */
+.presentation-mode:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+}
+
+.presentation-mode:-moz-full-screen {
+  width: 100%;
+  height: 100%;
+}
+
+.presentation-mode:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive para presentación */
+@media (max-width: 768px) {
+  .presentation-slide {
+    width: 95%;
+    padding: 25px;
+    max-height: 70vh;
+  }
+  
+  .presentation-slide h1 {
+    font-size: 2rem;
+  }
+  
+  .presentation-slide h2 {
+    font-size: 1.5rem;
+  }
+  
+  .presentation-slide p {
+    font-size: 1.1rem;
+  }
+  
+  .presentation-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .btn-nav-presentation {
+    padding: 10px 15px;
+    font-size: 14px;
+    min-width: 100px;
+  }
+  
+  .slide-counter {
+    padding: 10px 20px;
+    font-size: 16px;
+    min-width: 80px;
+  }
+}

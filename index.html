@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Interactivo - Estilo Profesional</title>
+  
+  <!-- Cargar MathJax para fórmulas LaTeX -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Cargar Plotly.js para gráficas interactivas -->
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js" charset="utf-8"></script>
+  
+  <!-- Enlazar archivos CSS y JS externos -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/scripts.js" defer></script>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Panel Izquierdo: Menú de Edición -->
+  <aside class="sidebar-left">
+    <div class="sidebar-header">Opciones</div>
+    <div class="menu-section">
+      <h4>Añadir elementos</h4>
+      <button class="btn-menu" onclick="addTitle()">Agregar Título</button>
+      <button class="btn-menu" onclick="addSubtitle()">Agregar Subtítulo</button>
+      <button class="btn-menu" onclick="addParagraph()">Agregar Párrafo</button>
+      <button class="btn-menu" onclick="addLatex()">Agregar Fórmula LaTeX</button>
+      <button class="btn-menu" onclick="addImage()">Agregar Imagen</button>
+      <button class="btn-menu" onclick="addPlotlyGraph()">Agregar Gráfica (Plotly)</button>
+
+      <h4>Descargar / Cargar</h4>
+      <button class="btn-menu" onclick="downloadHTML()">Descargar HTML</button>
+      <button class="btn-menu" onclick="loadHTML()">Cargar HTML</button>
+
+      <h4>Control de cambios</h4>
+      <button class="btn-menu btn-danger" onclick="clearSlide()">Limpiar Todo</button>
+      <button class="btn-menu" onclick="deleteElement()">Borrar Elemento</button>
+      <button class="btn-menu" onclick="undo()">Deshacer</button>
+      <button class="btn-menu" onclick="redo()">Rehacer</button>
+
+      <h4>Editar</h4>
+      <button class="btn-menu" onclick="editElement()">Editar Elemento</button>
+      <button class="btn-menu" onclick="insertBeforeElement()">Insertar Antes</button>
+      <button class="btn-menu" onclick="insertAfterElement()">Insertar Después</button>
+      <button class="btn-menu" onclick="moveUp()">Mover Arriba</button>
+      <button class="btn-menu" onclick="moveDown()">Mover Abajo</button>
+      
+      <h4>Ocultar/Mostrar</h4>
+      <button class="btn-menu" onclick="toggleSection()">Ocultar/Mostrar Sección</button>
+      <button class="btn-menu" onclick="expandAllSections()">Mostrar Todas</button>
+
+      <h4>Opciones</h4>
+      <button class="btn-menu" onclick="togglePresentation()">Presentar</button>
+
+    </div>
+  </aside>
+
+  <!-- Área Central: Editor -->
+  <main class="editor-main">
+    <header class="editor-header">
+      <h1>Editor Interactivo</h1>
+    </header>
+
+    <div class="info-block">
+      <p>Utilice los botones del panel izquierdo para agregar elementos a su documento. Puede agregar títulos, párrafos, fórmulas matemáticas en LaTeX e imágenes.</p>
+    </div>
+
+    <div id="slide" class="slide"></div>
+  </main>
+
+  <!-- Panel Derecho: Colores -->
+  <!-- Panel Derecho: Selector de colores originales -->
+  <aside class="sidebar-right">
+    <div class="color-section">
+      <h4>Color para Títulos y Subtítulos</h4>
+      <div class="color-options">
+        <div class="color-option color-matematicas" onclick="changeTitleColor('#004080')"></div>
+        <div class="color-option color-ciencias" onclick="changeTitleColor('#007c00')"></div>
+        <div class="color-option color-historia" onclick="changeTitleColor('#8B4513')"></div>
+        <div class="color-option color-literatura" onclick="changeTitleColor('#800080')"></div>
+        <div class="color-option color-arte" onclick="changeTitleColor('#FF8C00')"></div>
+        <div class="color-option color-geografia" onclick="changeTitleColor('#008080')"></div>
+        <div class="color-option color-negro" onclick="changeTitleColor('#333')"></div>
+      </div>
+    </div>
+
+    <div class="color-section">
+      <h4>Resaltar Texto</h4>
+      <div class="highlight-buttons">
+        <button class="btn-highlight" data-highlight="yellow" style="background: yellow; color: black;">Amarillo</button>
+        <button class="btn-highlight" data-highlight="cyan" style="background: cyan; color: black;">Celeste</button>
+        <button class="btn-highlight" data-highlight="pink" style="background: pink; color: black;">Rosa</button>
+        <button class="btn-highlight" data-highlight="white" style="background: white; color: black;">Blanco</button>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Modal personalizado -->
+<div id="customModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content">
+    <h3 id="modalTitle">Título</h3>
+    <p id="modalMessage"></p>
+    
+    <!-- Para prompts genéricos -->
+    <input type="text" id="modalInput" placeholder="Escribe aquí..." />
+    
+    <!-- Específico para imágenes -->
+    <div id="imageOptions" style="display: none; margin-top: 15px;">
+      <p><strong>Opción 1: Cargar desde tu dispositivo</strong></p>
+      <input type="file" id="imageFile" accept="image/*" />
+      <div id="imagePreview" style="margin-top: 10px; display: none;">
+        <img id="previewImg" src="" alt="Vista previa" style="max-width: 100%; max-height: 150px; border: 1px solid #ccc;" />
+      </div>
+      
+      <p style="margin-top: 15px;"><strong>Opción 2: Pegar URL de imagen</strong></p>
+      <input type="text" id="imageUrl" placeholder="https://ejemplo.com/imagen.jpg" style="width: 100%; padding: 8px; margin-top: 5px;" />
+    </div>
+
+    <div class="modal-buttons">
+      <button id="modalCancel" class="btn-sim">Cancelar</button>
+      <button id="modalConfirm" class="btn-sim">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
